@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Food Menu</title>
+
+<style>
+    body {
+        background-color: #fff6c7;
+        font-family: Arial, sans-serif;
+        text-align: center;
+    }
+
+    .meal-card {
+        width: 350px;
+        background-color: #f8b4c9;
+        padding: 15px;
+        border-radius: 12px;
+        margin: 15px auto;
+        box-shadow: 0 0 5px #888;
+    }
+
+    .meal-card img {
+        width: 300px;
+        height: 220px;
+        border-radius: 8px;
+    }
+
+    .title {
+        font-size: 22px;
+        font-weight: bold;
+        margin-bottom: 8px;
+    }
+
+    .info {
+        margin-top: 8px;
+        font-size: 16px;
+    }
+
+    button {
+        margin: 10px 8px;
+        padding: 10px 15px;
+        font-size: 15px;
+        border-radius: 6px;
+        border: none;
+        background-color: #f8b4c9;
+        cursor: pointer;
+        box-shadow: 0 0 4px #999;
+    }
+
+    button:hover {
+        background-color: #ffa4c0;
+    }
+</style>
+
+</head>
+<body>
+
+<h2>Food Menu</h2>
+
+<button onclick="addMeal()">Add new meal</button>
+<button onclick="suggestMeal()">Suggest a meal</button>
+<button onclick="displayMeals()">Display Meals</button>
+
+<div id="output"></div>
+
+<script>
+// Default meals (same idea as screenshot)
+let meals = [
+    {
+        name: "Pasta",
+        image: "pasta.jpg",
+        calories: 400,
+        vegetarian: true
+    },
+    {
+        name: "Fried Chicken",
+        image: "fried.jpg",
+        calories: 600,
+        vegetarian: false
+    },
+    {
+        name: "Cheese Burger",
+        image: "burger.jpg",
+        calories: 520,
+        vegetarian: false
+    },
+    {
+        name: "Salad Bowl",
+        image: "salad.jpg",
+        calories: 150,
+        vegetarian: true
+    }
+];
+
+// Display all meals in pink cards
+function displayMeals() {
+    let output = document.getElementById("output");
+    output.innerHTML = "";
+
+    meals.forEach(m => {
+        output.innerHTML += `
+            <div class="meal-card">
+                <div class="title">${m.name}</div>
+                <img src="${m.image}">
+                <div class="info">
+                    Calorie Count = ${m.calories}<br>
+                    Vegetarian = ${m.vegetarian}
+                </div>
+            </div>
+        `;
+    });
+}
+
+// Add meal using prompts
+function addMeal() {
+    let name = prompt("Enter meal name:");
+    let image = prompt("Enter image file name:");
+    let calories = prompt("Enter calories:");
+    let vegetarian = prompt("Vegetarian? (yes/no)");
+
+    meals.push({
+        name: name,
+        image: image,
+        calories: parseInt(calories),
+        vegetarian: vegetarian.toLowerCase() === "yes"
+    });
+
+    displayMeals();
+}
+
+// Suggest random meal
+function suggestMeal() {
+    let output = document.getElementById("output");
+    output.innerHTML = "";
+
+    let m = meals[Math.floor(Math.random() * meals.length)];
+
+    output.innerHTML = `
+        <div class="meal-card">
+            <div class="title">We Suggest This Meal For You</div>
+            <div class="title">${m.name}</div>
+            <img src="${m.image}">
+            <div class="info">
+                Calorie Count = ${m.calories}<br>
+                Vegetarian = ${m.vegetarian}
+            </div>
+        </div>
+    `;
+}
+</script>
+
+</body>
+</html>
